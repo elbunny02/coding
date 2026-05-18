@@ -1,0 +1,84 @@
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    char nama[50];
+    char golongan;
+    int status;
+    long gaji_pokok;
+    long tunjangan;
+    long potongan;
+    long gaji_bersih;
+} Karyawan;
+
+
+void hitungGajiPokok(Karyawan *k) {
+    if (k->golongan == 'A' || k->golongan == 'a') {
+        k->gaji_pokok = 200000;
+    } else if (k->golongan == 'B' || k->golongan == 'b') {
+        k->gaji_pokok = 350000;
+    } else {
+        k->gaji_pokok = 0;
+    }
+}
+
+void hitungTunjangan(Karyawan *k) {
+    if (k->golongan == 'A' || k->golongan == 'a') {
+        if (k->status == 1) {
+            k->tunjangan = 50000;
+        } else {
+            k->tunjangan = 25000;
+        }
+    } else if (k->golongan == 'B' || k->golongan == 'b') {
+        if (k->status == 1) {
+            k->tunjangan = 75000;
+        } else {
+            k->tunjangan = 0;
+        }
+    } else {
+        k->tunjangan = 0;
+    }
+}
+
+void hitungPotongan(Karyawan *k) {
+    long total_awal = k->gaji_pokok + k->tunjangan;
+    if (k->gaji_pokok >= 350000) {
+        k->potongan = (long)(total_awal * 0.10);
+    } else {
+        k->potongan = (long)(total_awal * 0.05);
+    }
+}
+
+void hitungGajiBersih(Karyawan *k) {
+    k->gaji_bersih = k->gaji_pokok + k->tunjangan - k->potongan;
+}
+
+int main() {
+    Karyawan listKaryawan[1]; 
+
+    printf("Nama Karyawan            : ");
+    fgets(listKaryawan[0].nama, sizeof(listKaryawan[0].nama), stdin);
+    listKaryawan[0].nama[strcspn(listKaryawan[0].nama, "\n")] = 0; 
+
+    printf("Golongan (A/B)           : ");
+    scanf(" %c", &listKaryawan[0].golongan);
+
+    printf("Status (1=Nikah, 2=Belum): ");
+    scanf("%d", &listKaryawan[0].status);
+
+    hitungGajiPokok(&listKaryawan[0]);
+    hitungTunjangan(&listKaryawan[0]);
+    hitungPotongan(&listKaryawan[0]);
+    hitungGajiBersih(&listKaryawan[0]);
+
+    printf("          TAMPILAN PROGRAM           \n");
+    printf("Nama Karyawan    : %s\n", listKaryawan[0].nama);
+    printf("Golongan         : %c\n", listKaryawan[0].golongan);
+    printf("Status           : %s\n", (listKaryawan[0].status == 1) ? "Nikah" : "Belum");
+    printf("Gaji Pokok       : Rp. %ld\n", listKaryawan[0].gaji_pokok);
+    printf("Tunjangan        : Rp. %ld\n", listKaryawan[0].tunjangan);
+    printf("Potongan Iuran   : Rp. %ld\n", listKaryawan[0].potongan);
+    printf("Gaji Bersih      : Rp. %ld\n", listKaryawan[0].gaji_bersih);
+
+    return 0;
+};
